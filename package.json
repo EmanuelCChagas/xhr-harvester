@@ -1,0 +1,52 @@
+{
+  "name": "xhr-harvester",
+  "version": "0.1.0",
+  "description": "Automated XHR/Fetch/GraphQL reverse-engineering engine that captures web traffic, delta-minimizes headers and cookies, infers structural JSON schemas, and generates zero-browser TypeScript and Python HTTP clients.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "xhr-harvester": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint:types": "tsc -p tsconfig.test.json --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "demo": "node dist/cli.js demo"
+  },
+  "keywords": [
+    "xhr",
+    "fetch",
+    "graphql",
+    "har",
+    "reverse-engineering",
+    "codegen",
+    "typescript",
+    "python",
+    "schema-inference",
+    "api-client"
+  ],
+  "author": "Emanuel Chagas",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  },
+  "peerDependencies": {
+    "playwright": ">=1.40.0"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  }
+}
